@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>LabSync</title>
+
+    <link rel="stylesheet"
+    href="../css/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h1>LabSync</h1>
+
+        <div id="navRight">
+
+            <button id="loginBtn">
+
+                Login
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>Live Lab Availability</h2>
+
+        <p>
+            Real-time lab status across campus
+        </p>
+
+    </header>
+
+    <!-- LAB CARDS -->
+
+    <main>
+
+        <div
+        class="labs-container"
+        id="labsContainer">
+
+        </div>
+
+    </main>
+
+    <!-- DETAILS MODAL -->
+
+    <div class="modal hidden"
+    id="detailsModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn"
+            id="closeDetailsBtn">
+
+                &times;
+
+            </span>
+
+            <h2 id="labName"></h2>
+
+            <div class="status-container">
+
+                <span
+                class="status-dot"
+                id="statusDot">
+
+                </span>
+
+                <span id="labStatus"></span>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div>
+
+                    <h4>Lab Incharge</h4>
+
+                    <p id="labIncharge"></p>
+
+                </div>
+
+                <div>
+
+                    <h4>Contact</h4>
+
+                    <p id="labContact"></p>
+
+                </div>
+
+                <div>
+
+                    <h4>Total Systems</h4>
+
+                    <p id="labSystems"></p>
+
+                </div>
+
+                <div>
+
+                    <h4>Available Systems</h4>
+
+                    <p id="availableSystems"></p>
+
+                </div>
+
+            </div>
+
+            <div class="class-section">
+
+                <h4>Current Class</h4>
+
+                <p id="currentClass"></p>
+
+                <h4>Staff</h4>
+
+                <p id="staffName"></p>
+
+                <button id="viewScheduleBtn" class="view-schedule-btn">
+                    View Weekly Schedule
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCHEDULE CALENDAR MODAL -->
+    <div class="modal hidden"
+    id="scheduleModal">
+
+        <div class="modal-content schedule-modal">
+
+            <span class="close-btn"
+            id="closeScheduleBtn">
+
+                &times;
+
+            </span>
+
+            <h2 id="scheduleLabName"></h2>
+
+            <p class="calendar-description">
+                Weekly Lab Schedule (Day Order 1-5, Slot 1-4)
+                <br><span class="red-dot"></span> = Class Running
+            </p>
+
+            <div id="scheduleCalendarContainer">
+                <!-- Calendar will be inserted here -->
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LOGIN MODAL -->
+<!-- LOGIN MODAL -->
+
+<div class="modal hidden"
+id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close-btn"
+        id="closeLoginBtn">
+
+            &times;
+
+        </span>
+
+        <h2>Select Login Type</h2>
+
+        <!-- ROLE BUTTONS -->
+
+        <div class="role-buttons">
+
+            <button id="labLoginBtn">
+
+                Lab Incharge
+
+            </button>
+
+            <button id="facultyLoginBtn">
+
+                Faculty
+
+            </button>
+
+            <button id="developerLoginBtn">
+
+                Developer
+
+            </button>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+
+        <form
+        id="loginForm"
+        class="hidden">
+
+            <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            required>
+
+            <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required>
+
+            <button type="submit">
+
+                Login
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+    <!-- EDIT MODAL -->
+
+    <div class="modal hidden"
+    id="editModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn"
+            id="closeEditBtn">
+
+                &times;
+
+            </span>
+
+            <h2>Update Lab Status</h2>
+
+            <form id="editForm">
+
+                <div class="input-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus">
+
+                        <option value="Available">
+                            Available
+                        </option>
+
+                        <option value="Occupied">
+                            Occupied
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="editSystems">Total Systems</label>
+                    <input
+                    type="number"
+                    id="editSystems"
+                    placeholder="Enter total systems">
+                </div>
+
+                <div class="input-group">
+                    <label for="editAvailableSystems">Available Systems</label>
+                    <input
+                    type="number"
+                    id="editAvailableSystems"
+                    placeholder="Enter available systems">
+                </div>
+
+                <div class="input-group">
+                    <label for="editClass">Current Class</label>
+                    <input
+                    type="text"
+                    id="editClass"
+                    placeholder="Enter current class">
+                </div>
+
+                <div class="input-group">
+                    <label for="editStaff">Current Faculty Incharge</label>
+                    <input
+                    type="text"
+                    id="editStaff"
+                    placeholder="Enter staff name">
+                </div>
+
+                <button type="submit">
+
+                    Update
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/schedule-form.js"></script>
+    <script src="../js/calendar-view.js"></script>
+
+</body>
+
+</html>

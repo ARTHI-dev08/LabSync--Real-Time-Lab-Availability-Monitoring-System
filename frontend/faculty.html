@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>LabSync - Faculty Panel</title>
+
+    <link rel="stylesheet"
+    href="../css/faculty.css">
+
+</head>
+
+<body>
+
+    <div class="faculty-container">
+
+        <!-- HEADER -->
+        <div class="faculty-header">
+
+            <h1>Faculty Panel</h1>
+
+            <div class="header-actions">
+
+                <span id="facultyName"></span>
+
+                <button id="homeBtn" class="secondary-btn">
+                    Home
+                </button>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="faculty-content">
+
+            <!-- LEFT PANEL: LAB SELECTION -->
+            <div class="lab-selection-panel">
+
+                <h2>Select Labs to Schedule</h2>
+
+                <p class="info-text">Choose one or more labs you want to schedule classes for:</p>
+
+                <div class="lab-list" id="labList">
+                    <!-- Lab checkboxes will be populated here -->
+                </div>
+
+                <div class="selection-actions">
+
+                    <button id="updateScheduleBtn" class="primary-btn" disabled>
+                        Update Schedule for Selected Labs
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: SCHEDULE FORM -->
+            <div class="schedule-form-panel">
+
+                <h2>Lab Schedule Form</h2>
+
+                <div id="scheduleFormContainer">
+                    <!-- Schedule form will be inserted here -->
+                </div>
+
+                <div id="scheduleMessage" class="message"></div>
+
+            </div>
+
+        </div>
+
+        <!-- CALENDAR VIEW -->
+        <div class="calendar-section">
+
+            <h2>Weekly Calendar View</h2>
+
+            <div id="calendarContainer">
+                <!-- Calendar will be inserted here -->
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/schedule-form.js"></script>
+    <script src="../js/calendar-view.js"></script>
+    <script src="../js/faculty.js"></script>
+
+</body>
+
+</html>

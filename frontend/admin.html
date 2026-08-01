@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>LabSync Developer Panel</title>
+
+    <link rel="stylesheet"
+    href="../css/admin.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="admin-card">
+
+            <h1>Developer Panel</h1>
+            <button id="logoutBtn">
+    Logout
+</button>
+
+            <p>
+                Create and manage user accounts
+            </p>
+
+            <form id="adminForm">
+
+                <div class="input-group">
+
+                    <label>User Role</label>
+
+                    <select id="roleSelect" required>
+
+                        <option value="LAB_INCHARGE">Lab Incharge</option>
+                        <option value="FACULTY">Faculty</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Username</label>
+
+                    <input
+                    type="text"
+                    id="username"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input
+                    type="password"
+                    id="password"
+                    required>
+
+                </div>
+
+                <div class="input-group" id="labSelectGroup">
+
+                    <label>Assign Lab</label>
+
+                    <select id="labSelect">
+
+                        <option>Apple Lab</option>
+                        <option>Artificial Intelligence Lab</option>
+                        <option>AR/VR Lab</option>
+                        <option>AWS Lab</option>
+                        <option>Chemistry Lab</option>
+                        <option>Physics Lab</option>
+                        <option>Cyber Security Lab</option>
+                        <option>Drone Lab</option>
+                        <option>Intel Lab</option>
+                        <option>Library</option>
+                        <option>Microsoft Lab</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+        </div>
+        <div class="top-actions">
+
+    <button id="homeBtn">
+
+        Back To Home
+
+    </button>
+
+</div>
+
+        <!-- USERS TABLE -->
+
+        <div class="users-card">
+
+            <h2>User Accounts</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Assigned Lab</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="usersTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>
