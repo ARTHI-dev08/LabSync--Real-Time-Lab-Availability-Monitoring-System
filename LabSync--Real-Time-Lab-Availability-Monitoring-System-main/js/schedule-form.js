@@ -16,31 +16,39 @@ function createScheduleForm(labName, role) {
             </div>
 
             <div class="input-group">
-                <label for="classPeriod">Select Period</label>
-                <select id="classPeriod" required>
-                    <option value="">-- Choose Period --</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
+                <label for="classSlot">Select Slot</label>
+                <select id="classSlot" required>
+                    <option value="">-- Choose Slot --</option>
+                    <option value="slot1m">SLOT 1 (9:00-10:40)</option>
+                    <option value="slot2m">SLOT 2 (10:45-12:45)</option>
+                    <option value="slot1e">SLOT 1 (2:15-4:15)</option>
+                    <option value="slot2e">SLOT 2 (4:20-6:00)</option>
                 </select>
-                <small>Period 1 = 09:00-09:50, 2 = 09:50-10:40, 3 = 10:50-11:50, 4 = 11:50-12:45, 5 = 01:35-02:25 PM, 6 = 02:25-03:20 PM, 7 = 03:20-04:15 PM</small>
+                <small>Use the same slot names as the weekly calendar header.</small>
             </div>
 
             <div class="input-group">
-                <label for="className">Class Name</label>
-                <input 
-                type="text" 
-                id="className" 
-                placeholder="e.g., CS 501, Data Structures Lab"
-                required>
+                <label for="subjectCode">Subject Code</label>
+                <input type="text" id="subjectCode" placeholder="e.g., CS201" required>
+            </div>
+
+            <div class="input-group">
+                <label for="subjectName">Subject Name</label>
+                <input type="text" id="subjectName" placeholder="e.g., Data Structures" required>
+            </div>
+
+            <div class="input-group">
+                <label for="className">Class</label>
+                <input type="text" id="className" placeholder="e.g., AI&DS - A" required>
+            </div>
+
+            <div class="input-group">
+                <label for="staffIncharge">Staff Incharge</label>
+                <input type="text" id="staffIncharge" placeholder="e.g., Dr. R. Kumar" required>
             </div>
 
             <button type="submit" class="primary-btn">
-                Add to Schedule
+                Save Schedule
             </button>
         </form>
     `;
@@ -56,53 +64,51 @@ function initializeScheduleForm(labName, role, callback) {
         e.preventDefault();
 
         const day = document.getElementById("classDay").value;
-        const period = document.getElementById("classPeriod").value;
-        const className = document.getElementById("className").value;
+        const slot = document.getElementById("classSlot").value;
+        const subjectCode = document.getElementById("subjectCode").value.trim();
+        const subjectName = document.getElementById("subjectName").value.trim();
+        const className = document.getElementById("className").value.trim();
+        const staffIncharge = document.getElementById("staffIncharge").value.trim();
 
-        if (!day || !period || !className) {
+        if (!day || !slot || !subjectCode || !subjectName || !className || !staffIncharge) {
             alert("Please fill all fields");
             return;
         }
 
-        const periodMap = {
-            "1": { startTime: "09:00 AM", endTime: "09:50 AM" },
-            "2": { startTime: "09:50 AM", endTime: "10:40 AM" },
-            "3": { startTime: "10:50 AM", endTime: "11:50 AM" },
-            "4": { startTime: "11:50 AM", endTime: "12:45 PM" },
-            "5": { startTime: "01:35 PM", endTime: "02:25 PM" },
-            "6": { startTime: "02:25 PM", endTime: "03:20 PM" },
-            "7": { startTime: "03:20 PM", endTime: "04:15 PM" }
+        const slotMap = {
+            slot1m: "SLOT 1 (9:00-10:40)",
+            slot2m: "SLOT 2 (10:45-12:45)",
+            slot1e: "SLOT 1 (2:15-4:15)",
+            slot2e: "SLOT 2 (4:20-6:00)"
         };
 
-        const { startTime, endTime } = periodMap[period] || {};
-        if (!startTime || !endTime) {
-            alert("Please select a valid period.");
-            return;
-        }
+        const slotLabel = slotMap[slot] || slot;
+        const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser")) || {};
 
-        // Create schedule entry
+        let schedules = JSON.parse(localStorage.getItem("labSchedules")) || [];
+        schedules = schedules.filter(schedule => !(schedule.lab === labName && schedule.day === day && schedule.slot === slot));
+
         const scheduleEntry = {
             id: Date.now(),
             lab: labName,
             day: day,
-            period: period,
-            startTime: startTime,
-            endTime: endTime,
+            slot: slot,
+            slotLabel: slotLabel,
+            subjectCode: subjectCode,
+            subjectName: subjectName,
             className: className,
+            staffIncharge: staffIncharge,
             role: role,
-            addedBy: JSON.parse(localStorage.getItem("loggedInUser")).username,
+            addedBy: loggedInUser.username || "Unknown",
             createdAt: new Date().toISOString()
         };
 
-        // Save to localStorage
-        let schedules = JSON.parse(localStorage.getItem("labSchedules")) || [];
         schedules.push(scheduleEntry);
         localStorage.setItem("labSchedules", JSON.stringify(schedules));
 
-        // Show success message
         const messageDiv = document.getElementById("scheduleMessage");
         if (messageDiv) {
-            messageDiv.textContent = `✓ ${className} scheduled for ${day}, ${startTime} - ${endTime}`;
+            messageDiv.textContent = `✓ ${subjectCode} - ${subjectName} saved for Day ${day}, ${slotLabel}`;
             messageDiv.className = "message success";
             setTimeout(() => {
                 messageDiv.textContent = "";
@@ -110,24 +116,15 @@ function initializeScheduleForm(labName, role, callback) {
             }, 3000);
         }
 
-        // Reset form
         form.reset();
 
-        // Call callback if provided
         if (callback) callback();
     });
 }
 
 function displaySchedules(labName, role = null) {
     let schedules = JSON.parse(localStorage.getItem("labSchedules")) || [];
-    
-    // Filter schedules for this lab
     let labSchedules = schedules.filter(s => s.lab === labName);
-
-    // If role is provided, also show role-specific schedules
-    if (role) {
-        // Show all schedules for this lab
-    }
 
     const tbody = document.getElementById("scheduledClassesBody");
     if (!tbody) return;
@@ -145,8 +142,11 @@ function displaySchedules(labName, role = null) {
         <tr>
             <td>${schedule.lab}</td>
             <td>${schedule.day}</td>
-            <td>${schedule.startTime}-${schedule.endTime}</td>
-            <td>${schedule.className}</td>
+            <td>${schedule.slotLabel || schedule.slot || ""}</td>
+            <td>${schedule.subjectCode || ""}</td>
+            <td>${schedule.subjectName || ""}</td>
+            <td>${schedule.className || ""}</td>
+            <td>${schedule.staffIncharge || ""}</td>
             <td>
                 <button class="delete-btn" onclick="deleteSchedule(${schedule.id})">
                     Delete
@@ -163,10 +163,8 @@ function deleteSchedule(scheduleId) {
     schedules = schedules.filter(s => s.id !== scheduleId);
     localStorage.setItem("labSchedules", JSON.stringify(schedules));
 
-    // Refresh display on the current page
     displayScheduledClasses();
 
-    // If the current page is a lab-specific schedule view, refresh that too
     const labNameHeader = document.getElementById("labNameHeader");
     if (labNameHeader) {
         displaySchedules(labNameHeader.textContent);

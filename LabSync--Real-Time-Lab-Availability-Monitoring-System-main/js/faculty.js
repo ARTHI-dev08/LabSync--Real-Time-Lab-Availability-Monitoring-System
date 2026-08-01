@@ -59,6 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Logout button
     document.getElementById("logoutBtn").addEventListener("click", () => {
+        const shouldLogout = window.confirm("Are you sure you want to logout?");
+        if (!shouldLogout) return;
         localStorage.removeItem("loggedInUser");
         window.location.href = "login.html";
     });
@@ -70,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    displayScheduledClasses();
     const savedLabs = getFacultyLabs();
     if (savedLabs.length > 0) {
         displayFacultyCalendars(savedLabs);
@@ -98,7 +99,6 @@ function displayFormForSelectedLabs() {
     container.innerHTML = html;
 
     initializeScheduleForm(labsArray[0], "FACULTY", () => {
-        displayScheduledClasses();
         displayFacultyCalendars(labsArray);
         const form = document.getElementById("scheduleForm");
         if (form) {
@@ -112,7 +112,6 @@ function displayScheduledClasses() {
     const schedules = JSON.parse(localStorage.getItem("labSchedules")) || [];
     const username = loggedInUser.username;
 
-    // Get all schedules added by this faculty
     const mySchedules = schedules.filter(s => s.addedBy === username && s.role === "FACULTY");
 
     const tbody = document.getElementById("scheduledClassesBody");
@@ -125,23 +124,22 @@ function displayScheduledClasses() {
     }
 
     noMsg.style.display = "none";
-    tbody.innerHTML = mySchedules.map(schedule => {
-        const start = schedule.startTime || (schedule.time ? schedule.time.split("-")[0] : "");
-        const end = schedule.endTime || (schedule.time ? schedule.time.split("-")[1] : "");
-        return `
+    tbody.innerHTML = mySchedules.map(schedule => `
         <tr>
             <td>${schedule.lab}</td>
             <td>${schedule.day}</td>
-            <td>${start}${end ? `-${end}` : ""}</td>
-            <td>${schedule.className}</td>
+            <td>${schedule.slotLabel || schedule.slot || ""}</td>
+            <td>${schedule.subjectCode || ""}</td>
+            <td>${schedule.subjectName || ""}</td>
+            <td>${schedule.className || ""}</td>
+            <td>${schedule.staffIncharge || ""}</td>
             <td>
                 <button class="delete-btn" onclick="deleteSchedule(${schedule.id})">
                     Delete
                 </button>
             </td>
         </tr>
-    `;
-    }).join("");
+    `).join("");
     if (selectedLabs.size > 0) {
         displayFacultyCalendars(Array.from(selectedLabs));
     }

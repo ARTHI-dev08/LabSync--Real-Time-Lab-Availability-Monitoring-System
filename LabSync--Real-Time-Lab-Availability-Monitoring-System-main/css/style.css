@@ -34,7 +34,9 @@ body{
 #loginBtn,
 #logoutBtn,
 #developerBtn,
-.edit-btn{
+.edit-btn,
+.nav-action-btn,
+.secondary-btn{
 
     border:none;
 
@@ -51,8 +53,14 @@ body{
     background:#2563eb;
 }
 
-#logoutBtn{
+#logoutBtn,
+.nav-action-btn{
     background:#ef4444;
+}
+
+.nav-action-btn:hover,
+.secondary-btn:hover{
+    filter: brightness(1.08);
 }
 
 #developerBtn{
@@ -385,9 +393,9 @@ header p{
 
 #scheduleCalendarContainer {
     overflow-x: auto;
-    background: #f9fafb;
-    padding: 20px;
-    border-radius: 8px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
 }
 
 .calendar-grid {
@@ -423,7 +431,7 @@ header p{
 
 .calendar-header {
     display: grid;
-    grid-template-columns: 100px repeat(7, 120px);
+    grid-template-columns: 100px repeat(4, 140px);
     gap: 1px;
     margin-bottom: 10px;
 }
@@ -447,7 +455,7 @@ header p{
 
 .calendar-row {
     display: grid;
-    grid-template-columns: 100px repeat(7, 120px);
+    grid-template-columns: 100px repeat(4, 140px);
     gap: 1px;
 }
 

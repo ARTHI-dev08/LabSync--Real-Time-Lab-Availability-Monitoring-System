@@ -159,7 +159,7 @@
             <h2 id="scheduleLabName"></h2>
 
             <p class="calendar-description">
-                Weekly Lab Schedule (Day 1-5, Period 1-7)
+                Weekly Lab Schedule (Day Order 1-5, Slot 1-4)
                 <br><span class="red-dot"></span> = Class Running
             </p>
 
@@ -259,37 +259,52 @@ id="loginModal">
 
             <form id="editForm">
 
-                <select id="editStatus">
+                <div class="input-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus">
 
-                    <option value="Available">
-                        Available
-                    </option>
+                        <option value="Available">
+                            Available
+                        </option>
 
-                    <option value="Occupied">
-                        Occupied
-                    </option>
+                        <option value="Occupied">
+                            Occupied
+                        </option>
 
-                </select>
+                    </select>
+                </div>
 
-                <input
-                type="number"
-                id="editSystems"
-                placeholder="Total Systems">
+                <div class="input-group">
+                    <label for="editSystems">Total Systems</label>
+                    <input
+                    type="number"
+                    id="editSystems"
+                    placeholder="Enter total systems">
+                </div>
 
-                <input
-                type="number"
-                id="editAvailableSystems"
-                placeholder="Available Systems">
+                <div class="input-group">
+                    <label for="editAvailableSystems">Available Systems</label>
+                    <input
+                    type="number"
+                    id="editAvailableSystems"
+                    placeholder="Enter available systems">
+                </div>
 
-                <input
-                type="text"
-                id="editClass"
-                placeholder="Current Class">
+                <div class="input-group">
+                    <label for="editClass">Current Class</label>
+                    <input
+                    type="text"
+                    id="editClass"
+                    placeholder="Enter current class">
+                </div>
 
-                <input
-                type="text"
-                id="editStaff"
-                placeholder="Staff Name">
+                <div class="input-group">
+                    <label for="editStaff">Current Faculty Incharge</label>
+                    <input
+                    type="text"
+                    id="editStaff"
+                    placeholder="Enter staff name">
+                </div>
 
                 <button type="submit">
 

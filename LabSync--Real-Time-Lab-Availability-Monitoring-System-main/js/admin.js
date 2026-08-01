@@ -336,6 +336,9 @@ if(logoutBtn){
 
     logoutBtn.addEventListener("click",()=>{
 
+        const shouldLogout = window.confirm("Are you sure you want to logout?");
+        if (!shouldLogout) return;
+
         localStorage.removeItem(
             "loggedInUser"
         );

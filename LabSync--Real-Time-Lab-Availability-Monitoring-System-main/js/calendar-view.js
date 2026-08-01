@@ -6,29 +6,24 @@ function createCalendarView(labName) {
 
     const rowLabels = ["1", "2", "3", "4", "5"];
     const sessionSlots = [
-        { number: "1", label: "09:00-09:50", start: "09:00", end: "09:50" },
-        { number: "2", label: "09:50-10:40", start: "09:50", end: "10:40" },
-        { number: "3", label: "10:50-11:50", start: "10:50", end: "11:50" },
-        { number: "4", label: "11:50-12:45", start: "11:50", end: "12:45" },
-        { number: "5", label: "01:35-02:25 PM", start: "13:35", end: "14:25" },
-        { number: "6", label: "02:25-03:20 PM", start: "14:25", end: "15:20" },
-        { number: "7", label: "03:20-04:15 PM", start: "15:20", end: "16:15" }
+        { key: "slot1m", label: "SLOT 1", time: "(9:00-10:40)" },
+        { key: "slot2m", label: "SLOT 2", time: "(10:45-12:45)" },
+        { key: "slot1e", label: "SLOT 1", time: "(2:15-4:15)" },
+        { key: "slot2e", label: "SLOT 2", time: "(4:20-6:00)" }
     ];
 
     let calendarHTML = `
         <div class="calendar-grid">
             <div class="calendar-header">
-                <div class="time-header">Day</div>
+                <div class="time-header">DAY ORDER</div>
     `;
 
-    // Add session headers
     sessionSlots.forEach(slot => {
-        calendarHTML += `<div class="day-header">${slot.number}<br><span class="session-time">${slot.label}</span></div>`;
+        calendarHTML += `<div class="day-header">${slot.label}<br><span class="session-time">${slot.time}</span></div>`;
     });
 
     calendarHTML += `</div>`;
 
-    // Add row labels 1-5 with session cells
     rowLabels.forEach((rowLabel) => {
         calendarHTML += `
             <div class="calendar-row">
@@ -36,12 +31,14 @@ function createCalendarView(labName) {
         `;
 
         sessionSlots.forEach((slot) => {
-            const scheduled = labSchedules.find(s => s.day === rowLabel && s.period === slot.number);
+            const scheduled = labSchedules.find(s => s.day === rowLabel && s.slot === slot.key);
             const className = scheduled ? "occupied" : "available";
-            const start = scheduled ? scheduled.startTime : "";
-            const end = scheduled ? scheduled.endTime : "";
-            const title = scheduled ? `${scheduled.className} (${start}-${end})` : "Available";
-            const cellContent = scheduled ? `<div class="calendar-cell-content"><strong>${scheduled.className}</strong><br>${start}-${end}</div>` : "";
+            const title = scheduled
+                ? `${scheduled.subjectCode || ""} ${scheduled.subjectName || ""} | ${scheduled.className || ""} | ${scheduled.staffIncharge || ""}`
+                : "Available";
+            const cellContent = scheduled
+                ? `<div class="calendar-cell-content"><strong>${scheduled.subjectCode || ""}</strong><span>${scheduled.subjectName || ""}</span><small>${scheduled.className || ""}</small><small>${scheduled.staffIncharge || ""}</small></div>`
+                : "";
 
             calendarHTML += `
                 <div class="calendar-cell ${className}" title="${title}">
@@ -56,37 +53,6 @@ function createCalendarView(labName) {
     calendarHTML += `</div>`;
 
     return calendarHTML;
-}
-
-function scheduleMatchesSlot(schedule, slot) {
-    const startMinutes = timeStringToMinutes(schedule.startTime);
-    const endMinutes = timeStringToMinutes(schedule.endTime);
-    return (
-        startMinutes >= timeStringToMinutes(slot.start) &&
-        startMinutes < timeStringToMinutes(slot.end)
-    ) || (
-        endMinutes > timeStringToMinutes(slot.start) &&
-        endMinutes <= timeStringToMinutes(slot.end)
-    );
-}
-
-function timeStringToMinutes(timeString) {
-    if (!timeString) return 0;
-    const normalized = timeString.trim().toUpperCase();
-    const ampmMatch = normalized.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-    if (!ampmMatch) {
-        return 0;
-    }
-    let [, hour, minute, period] = ampmMatch;
-    hour = Number(hour);
-    minute = Number(minute);
-    if (period === "AM" && hour === 12) {
-        hour = 0;
-    }
-    if (period === "PM" && hour !== 12) {
-        hour += 12;
-    }
-    return hour * 60 + minute;
 }
 
 function displayCalendarView(labName, containerId) {
@@ -110,21 +76,18 @@ function attachCalendarCellListeners(labName, container) {
 
     const rowLabels = ["1", "2", "3", "4", "5"];
     const sessionSlots = [
-        { number: "1", start: "09:00", end: "09:50" },
-        { number: "2", start: "09:50", end: "10:40" },
-        { number: "3", start: "10:50", end: "11:50" },
-        { number: "4", start: "11:50", end: "12:45" },
-        { number: "5", start: "13:35", end: "14:25" },
-        { number: "6", start: "14:25", end: "15:20" },
-        { number: "7", start: "15:20", end: "16:15" }
+        "slot1m",
+        "slot2m",
+        "slot1e",
+        "slot2e"
     ];
 
     let cellIndex = 0;
     rowLabels.forEach((rowLabel) => {
-        sessionSlots.forEach((slot) => {
+        sessionSlots.forEach((slotKey) => {
             if (cellIndex < cells.length) {
                 const cell = cells[cellIndex];
-                const scheduled = labSchedules.find(s => s.day === rowLabel && scheduleMatchesSlot(s, slot));
+                const scheduled = labSchedules.find(s => s.day === rowLabel && s.slot === slotKey);
 
                 cell.addEventListener("click", () => {
                     if (scheduled) {
@@ -139,12 +102,6 @@ function attachCalendarCellListeners(labName, container) {
 }
 
 function showClassDetails(scheduleEntry) {
-    const message = `
-        Lab: ${scheduleEntry.lab}
-        Class: ${scheduleEntry.className}
-        Day: ${scheduleEntry.day}
-        Time: ${scheduleEntry.startTime}-${scheduleEntry.endTime}
-        Added by: ${scheduleEntry.addedBy}
-    `;
+    const message = `Lab: ${scheduleEntry.lab}\nDay Order: ${scheduleEntry.day}\nSlot: ${scheduleEntry.slotLabel || scheduleEntry.slot}\nSubject Code: ${scheduleEntry.subjectCode || ""}\nSubject Name: ${scheduleEntry.subjectName || ""}\nClass: ${scheduleEntry.className || ""}\nStaff Incharge: ${scheduleEntry.staffIncharge || ""}\nAdded by: ${scheduleEntry.addedBy}`;
     alert(message);
 }

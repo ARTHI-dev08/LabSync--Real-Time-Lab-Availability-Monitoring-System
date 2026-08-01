@@ -227,12 +227,6 @@ function renderLabs(){
 
             </p>
 
-            <p class="updated">
-
-                Updated just now
-
-            </p>
-
             ${isOwnLab ? `
                 <button class="lab-update-btn">
                     Update Lab
@@ -475,7 +469,7 @@ function renderNavbar(){
 
         navRight.innerHTML = `
 
-            <button id="logoutBtn">
+            <button id="logoutBtn" class="nav-action-btn">
 
                 Logout
 
@@ -494,13 +488,13 @@ function renderNavbar(){
 
         navRight.innerHTML = `
 
-            <button id="profileBtn">
+            <button id="profileBtn" class="nav-action-btn">
 
                 Developer
 
             </button>
 
-            <button id="logoutBtn">
+            <button id="logoutBtn" class="nav-action-btn">
 
                 Logout
 
@@ -526,13 +520,13 @@ function renderNavbar(){
     ) {
         navRight.innerHTML = `
 
-            <button id="facultyPanelBtn">
+            <button id="facultyPanelBtn" class="nav-action-btn">
 
                 Faculty Panel
 
             </button>
 
-            <button id="logoutBtn">
+            <button id="logoutBtn" class="nav-action-btn">
 
                 Logout
 
@@ -555,6 +549,9 @@ function renderNavbar(){
     document
     .getElementById("logoutBtn")
     .addEventListener("click",()=>{
+
+        const shouldLogout = window.confirm("Are you sure you want to logout?");
+        if (!shouldLogout) return;
 
         localStorage.removeItem(
             "loggedInUser"

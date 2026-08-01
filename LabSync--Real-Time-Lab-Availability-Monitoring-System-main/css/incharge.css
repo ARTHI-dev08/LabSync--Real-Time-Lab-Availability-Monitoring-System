@@ -258,7 +258,7 @@ button{
 
 .calendar-header {
     display: grid;
-    grid-template-columns: 100px repeat(7, 1fr);
+    grid-template-columns: 100px repeat(4, 1fr);
     gap: 1px;
     margin-bottom: 10px;
 }
@@ -303,7 +303,7 @@ button{
 
 .calendar-row {
     display: grid;
-    grid-template-columns: 100px repeat(7, 1fr);
+    grid-template-columns: 100px repeat(4, 1fr);
     gap: 1px;
 }
 

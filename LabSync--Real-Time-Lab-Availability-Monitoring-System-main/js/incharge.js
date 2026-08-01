@@ -61,8 +61,11 @@ function displayScheduledClasses() {
     tbody.innerHTML = labSchedules.map(schedule => `
         <tr>
             <td>${schedule.day}</td>
-            <td>${schedule.time}</td>
-            <td>${schedule.className}</td>
+            <td>${schedule.slotLabel || schedule.slot || ""}</td>
+            <td>${schedule.subjectCode || ""}</td>
+            <td>${schedule.subjectName || ""}</td>
+            <td>${schedule.className || ""}</td>
+            <td>${schedule.staffIncharge || ""}</td>
             <td>
                 <button class="delete-btn" onclick="deleteSchedule(${schedule.id})">
                     Delete
@@ -77,6 +80,8 @@ function displayScheduledClasses() {
 const logoutBtn = document.getElementById("logoutBtn");
 
 logoutBtn.addEventListener("click", () => {
+    const shouldLogout = window.confirm("Are you sure you want to logout?");
+    if (!shouldLogout) return;
     localStorage.removeItem("loggedInUser");
     window.location.href = "../frontend/login.html";
 });
